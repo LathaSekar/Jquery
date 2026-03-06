@@ -1,0 +1,164 @@
+Jquery:
+It is a fast and lightweight javascript library thta helops to simply HTML DOM Manipulation,event handling,animations and AJAX
+syntax:
+$(selector).action()
+
+document.getElementById("text").innerHTML = "Hello Students";
+$("#text").html("Hello Students");
+
+understanding Jquery selectors:
+Selectors are used to select HTML elements.
+1.ID selector
+<h2 id="heading">Hello</h2>
+
+<script>
+$("#heading").hide();
+</script>
+2.class selector
+<p class="para">First</p>
+<p class="para">Second</p>
+
+<script>
+$(".para").css("color","red");
+</script>
+3.Element selector
+$("p").hide();
+
+Jquery UI components:
+Buttons:
+Example:
+<script>
+$(function(){
+$("#btn").button();
+});
+</script>
+<body>
+<button id="btn">Submit</button>
+</body>
+
+Tabs:
+Example:
+<div id="tabs">
+<ul>
+<li><a href="#tab1">Home</a></li>
+<li><a href="#tab2">About</a></li>
+<li><a href="#tab3">Contact</a></li>
+</ul>
+<div id="tab1">Welcome to Home Page</div>
+<div id="tab2">About our company</div>
+<div id="tab3">Contact details</div>
+</div>
+<script>
+$(function(){
+$("#tabs").tabs();
+});
+</script>
+
+dialog boxes:
+Example:
+<button id="open">Open Dialog</button>
+<div id="dialog" title="Message">
+<p>Hello Students</p>
+</div>
+
+<script>
+$(function(){
+$("#dialog").dialog({autoOpen:false});
+
+$("#open").click(function(){
+$("#dialog").dialog("open");
+});
+});
+</script>
+
+datepicker
+Example:
+<input type="text" id="date">
+<script>
+$(function(){
+$("#date").datepicker();
+});
+</script>
+
+Menu
+Example:
+<ul id="menu">
+<li>Home</li>
+<li>Products
+  <ul>
+    <li>Mobile</li>
+    <li>Laptop</li>
+  </ul>
+</li>
+<li>Contact</li>
+</ul>
+<script>
+$(function(){
+$("#menu").menu();
+});
+</script>
+
+Accordion:
+Example:
+<div id="accordion">
+
+<h3>Section 1</h3>
+<div><p>Content 1</p></div>
+
+<h3>Section 2</h3>
+<div><p>Content 2</p></div>
+
+<h3>Section 3</h3>
+<div><p>Content 3</p></div>
+
+</div>
+
+<script>
+$(function(){
+$("#accordion").accordion();
+});
+</script>
+
+handling forms with jQUERY:
+<form id="myForm">
+Name: <input type="text" id="name">
+<button type="submit">Submit</button>
+</form>
+<script>
+$("#myForm").submit(function(){
+if($("#name").val()=="")
+{
+alert("Name cannot be empty");
+return false;
+}
+});
+</script>
+UNDERSTANDING AJAX:
+Aysnchronous Javascript and XML
+It allows us to load data from server without refreshing the page
+AJAX load() method:
+$(selector).load(URL,data,callback);
+Example:
+$("#div1").load("demo_test.txt");
+<h2>jQuery and AJAX is FUN!!!</h2>
+<p id="p1">This is some text in a paragraph.</p>
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+  $("button").click(function(){
+    $("#div1").load("demo_test.txt");
+  });
+});
+</script>
+</head>
+<body>
+
+<div id="div1"><h2>Let jQuery AJAX Change This Text</h2></div>
+
+<button>Get External Content</button>
+
+</body>
+</html>
